@@ -40,14 +40,21 @@ The coefficient analysis compares the same 15 outer training fits with and witho
 
 ## Repository structure
 
-- `ML4FG_Analysis.ipynb`: public source notebook, with outputs cleared and local archive input.
-- `legacy_week5/cox_core.py`: custom Cox objective, gradient, regularization and concordance utilities.
-- `legacy_week5/extension.py`, `current/`, `legacy_postcolab/`: archived model implementation and extensions; historical directory names preserve dependencies.
-- `final_revision_analysis.py`: KM and matched coefficient analysis.
-- `run_current.py`: optional processed-data replay of the 180 matched panel/marker fits and corrected external evaluations.
-- `figures/`: aggregate report figures (PNG and vector PDF).
-- `current/results/`, `legacy_week5/results/`, `revision_results/`: selected aggregate reference summaries only; full result tables are intentionally not committed.
-- `requirements.txt`: pinned original environment.
+Start with the notebook or the synthetic-data smoke test. The table maps the analysis components to the existing file paths.
+
+| Component | Path |
+|---|---|
+| Analysis walkthrough | `ML4FG_Analysis.ipynb` |
+| Custom Cox objective, gradient, penalties and concordance | `legacy_week5/cox_core.py` |
+| Baseline models and biological group regularization | `legacy_week5/` |
+| Molecular adjustment, interaction models and external evaluation | `current/` |
+| Additional sensitivity analyses | `legacy_postcolab/` |
+| Kaplan–Meier and gene-coefficient analysis | `final_revision_analysis.py` |
+| Predictive-model replay | `run_current.py` |
+| Report figures and selected aggregate results | `figures/`, `revision_results/`, `current/results/`, `legacy_week5/results/` |
+| Pinned environment and synthetic-data test | `requirements.txt`, `smoke_test.py` |
+
+The original directory names are retained to preserve relative imports and compatibility with the archived inputs. They are implementation paths, not separate projects. Full patient-level inputs and prediction tables are supplied separately with the course report.
 
 ## Reproduction
 
@@ -60,7 +67,7 @@ python -m pip install -r requirements.txt
 python smoke_test.py
 ```
 
-Exact course-result reproduction requires the separate, authorized `ML4FG_Research_Archive_Revised.zip` (SHA-256 `55679c828a923dc7c51ab6af3e5eadb83da4452918a5a329c52b8b5ddf01b89d`). It contains the original processed inputs and archived fits. Do not use this partial public checkout as the full archive. Place the ZIP beside the notebook, install Jupyter if necessary, and open `ML4FG_Analysis.ipynb`. The default notebook runs the revision analyses and displays stored predictive results; enabling `RUN_MODELS` triggers the optional current-model replay. Alternatively, extract the authorized ZIP in a separate working directory and run these commands from its `ML4FG_Consolidated_Final` root, after installing the pinned dependencies:
+Exact reproduction of the course results requires the separate `ML4FG_Research_Archive_Revised.zip` (SHA-256 `55679c828a923dc7c51ab6af3e5eadb83da4452918a5a329c52b8b5ddf01b89d`). It contains the original processed inputs and archived fits. The public checkout supports code inspection and synthetic-data testing; full reproduction uses the separate archive linked in the report. Place the ZIP beside the notebook, install Jupyter if necessary, and open `ML4FG_Analysis.ipynb`. The default notebook runs the revision analyses and displays stored predictive results; enabling `RUN_MODELS` triggers the optional current-model replay. Alternatively, extract the research archive in a separate working directory and run these commands from its `ML4FG_Consolidated_Final` root, after installing the pinned dependencies:
 
 ```bash
 python final_revision_analysis.py --out ./revision_replay
@@ -76,7 +83,7 @@ The full upstream laboratory preprocessing is outside this replay. Near-tied pen
 - Neftel et al., *Cell* (2019), [doi:10.1016/j.cell.2019.06.024](https://doi.org/10.1016/j.cell.2019.06.024).
 - Retrospective WHO classification: de Mendonça et al., *Scientific Data* (2025), [doi:10.1038/s41597-025-05117-2](https://doi.org/10.1038/s41597-025-05117-2).
 
-Patient-level expression, survival records, predictions, raw archives and identifiers are not distributed in this repository. Obtain data from the original providers in accordance with their terms. The original course submission retains its separate code/data links. No open-source license is assigned here without the author's decision.
+Patient-level expression, survival records, predictions, raw archives and identifiers are not distributed in this repository. Obtain data from the original providers in accordance with their terms. The course report provides the separate archive and processed-data links. No open-source license is specified.
 
 ## Limitations
 

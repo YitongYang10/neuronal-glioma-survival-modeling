@@ -1,0 +1,91 @@
+{
+  "seed": 4762,
+  "outer": 5,
+  "inner": 3,
+  "repeats": 3,
+  "random_groups": 20,
+  "tau_days": 1095.0,
+  "ridge_grid": [
+    0.001,
+    0.01,
+    0.1,
+    0.5
+  ],
+  "group_grid": [
+    0.0,
+    0.005,
+    0.02,
+    0.08
+  ],
+  "l1_grid": [
+    0.005,
+    0.02,
+    0.08
+  ],
+  "signature": [
+    "NLGN3",
+    "NLGN2",
+    "BDNF",
+    "NTRK2",
+    "SEMA4F",
+    "GRIA2",
+    "GRIA3",
+    "GRIA4",
+    "SLC12A2",
+    "GABRA1",
+    "GABRA2",
+    "GABRB2",
+    "GABRB3",
+    "GABRG2"
+  ],
+  "groups": {
+    "synaptic_adhesion": [
+      "NLGN3",
+      "NLGN2"
+    ],
+    "neurotrophic_plasticity": [
+      "BDNF",
+      "NTRK2",
+      "SEMA4F"
+    ],
+    "glutamate": [
+      "GRIA2",
+      "GRIA3",
+      "GRIA4",
+      "SLC12A2"
+    ],
+    "gaba": [
+      "GABRA1",
+      "GABRA2",
+      "GABRB2",
+      "GABRB3",
+      "GABRG2"
+    ]
+  },
+  "control_genes": [
+    "SNAP25",
+    "SLC17A7",
+    "MKI67",
+    "PCNA",
+    "TOP2A",
+    "MCM2",
+    "MCM3",
+    "MCM4",
+    "MCM5",
+    "MCM6",
+    "MCM7",
+    "CCNA2",
+    "CCNB1",
+    "CDK1",
+    "CENPF",
+    "UBE2C",
+    "TYMS",
+    "BIRC5",
+    "CDC20"
+  ],
+  "selection_metric": "inner validation Harrell C-index, pair-count weighted; deterministic tie order",
+  "primary": "TCGA-LGG; complete age/sex/grade; positive OS; same patients across models",
+  "external": "fixed TCGA reference; CGGA primary grade II/III; unflagged primary; all eligible sensitivity; cohort-level unlabeled gene adaptation sensitivity",
+  "ablations": "first outer repeat only, same splits and tuning as corresponding main models; no test-based model selection",
+  "secondary_external": "reduced signature, control and Neftel variants; exploratory, fixed TCGA parameters"
+}

@@ -220,5 +220,5 @@
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8828877/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12153616/"
   ],
-  "note": "historical 53 reconstructed from archived 54-candidate audit minus NTF4 per interim; marker scores not deconvolution; exploratory sensitivity, not confirmatory"
+  "note": "The 53-gene panel excludes NTF4 from the 54-candidate panel because NTF4 is unavailable in CGGA. Immune marker scores are expression proxies, not cell fractions. These are exploratory sensitivity analyses."
 }

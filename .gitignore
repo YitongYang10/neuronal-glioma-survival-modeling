@@ -22,3 +22,4 @@ data/
 **/*model_data.csv
 **/*matched_samples.csv
 **/prior_reference/
+ml4fg_analysis_workspace/

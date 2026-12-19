@@ -1,6 +1,6 @@
 """Reconstruct exact ML inputs; retrospective matched immune / historical panel sensitivity.
 Run: python upstream_and_new_models.py --bundle <ML4FG_Final_Week5> --raw <directory> --data <directory>
-Raw filenames preserve separate TCGA cohort paths. No changes to previous bundle.
+Raw files are organized by TCGA cohort. Results are written to a separate directory.
 """
 import os
 for k in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS']: os.environ[k]='1'
@@ -8,9 +8,9 @@ import argparse,sys,json,hashlib,zipfile
 from pathlib import Path
 import numpy as np,pandas as pd
 from concurrent.futures import ProcessPoolExecutor
-ap=argparse.ArgumentParser();ap.add_argument('--bundle',type=Path,required=True);ap.add_argument('--raw',type=Path);ap.add_argument('--data',type=Path);ap.add_argument('--processed',type=Path,help='Replay modeling from verified extended matrix without raw inputs');ap.add_argument('--audit-only',action='store_true');ap.add_argument('--workers',type=int,default=4);a=ap.parse_args();sys.path.insert(0,str(a.bundle.resolve()));import extension as ex,cox_core as core
+ap=argparse.ArgumentParser();ap.add_argument('--bundle',type=Path,required=True);ap.add_argument('--raw',type=Path);ap.add_argument('--data',type=Path);ap.add_argument('--processed',type=Path,help='Repeat modeling from the processed extended matrix');ap.add_argument('--audit-only',action='store_true');ap.add_argument('--workers',type=int,default=4);a=ap.parse_args();sys.path.insert(0,str(a.bundle.resolve()));import extension as ex,cox_core as core
 O=Path(__file__).resolve().parent/'results';O.mkdir(exist_ok=True)
-# Archived GBM_Gene_Audit.xlsx: 54 candidate symbols (order preserved); earlier interim excluded NTF4.
+# Archived GBM_Gene_Audit.xlsx: 54 candidate symbols (order preserved); NTF4 is unavailable in CGGA.
 H='NLGN3 NRXN1 NRXN2 NRXN3 NLGN1 NLGN2 NLGN4X LRRC4 CADM1 CADM2 NCAM1 CNTNAP2 PTPRD BDNF NTRK2 NTRK1 NTRK3 NGF NTF3 NTF4 GDNF GFRA1 RET CAMK2A CAMK2B CAMK2D SEMA4F FOS JUN EGR1 EGR2 ARC NPAS4 DUSP1 NR4A1 IER2 GRIA2 GRIA4 SLC12A2 GRIA1 GRIA3 GRIN1 GRIN2A GRIN2B GRIK1 GABRA1 GABRA2 GABRB2 GABRB3 GABRG2 SLC6A1 SLC17A7 GAD1 GAD2'.split();assert len(H)==54
 H53=[g for g in H if g!='NTF4'];HG=[[g for g in H[:13]],[g for g in H[13:26] if g!='NTF4'],H[26:36],H[36:]];assert list(map(len,HG))==[13,12,10,18]
 # Exploratory marker scores, NOT estimated cell fractions, fixed before this run.
@@ -55,7 +55,7 @@ if a.processed is None:
  W[['patient','sample','time','event','age','sex_num','grade_num','who']+ALL].to_csv(O/'WHO_extended_model_data.csv',index=False)
 else:
  W=pd.read_csv(a.processed);assert W.patient.is_unique and len(W)==478 and W.event.sum()==113 and W.who.isin(ex.WHO).all() and np.isfinite(W[ALL]).all().all()
-(O/'feature_spec.json').write_text(json.dumps({'historical_54':H,'historical_53':H53,'historical_groups':HG,'immune_marker_scores':IMM,'prior_controls':CTRL,'references':['https://pmc.ncbi.nlm.nih.gov/articles/PMC8828877/','https://pmc.ncbi.nlm.nih.gov/articles/PMC12153616/'],'note':'historical 53 reconstructed from archived 54-candidate audit minus NTF4 per interim; marker scores not deconvolution; exploratory sensitivity, not confirmatory'},indent=2))
+(O/'feature_spec.json').write_text(json.dumps({'historical_54':H,'historical_53':H53,'historical_groups':HG,'immune_marker_scores':IMM,'prior_controls':CTRL,'references':['https://pmc.ncbi.nlm.nih.gov/articles/PMC8828877/','https://pmc.ncbi.nlm.nih.gov/articles/PMC12153616/'],'note':'The 53-gene panel excludes NTF4 from the 54-candidate panel because NTF4 is unavailable in CGGA. Immune marker scores are expression proxies, not cell fractions. These are exploratory sensitivity analyses.'},indent=2))
 # Equal-score and ridge, identical penalty grid; group Cox historical panel intentionally only if warranted, focus on panel-size comparison.
 def spec(name,genes=(),kind='none',who=True,ctrl=()):return dict(name=name,genes=list(genes),kind=kind,who=who,ctrl=list(ctrl))
 S=[spec('Clinical + 53 score',H53,'mean',False),spec('Clinical + 53 ridge',H53,'ridge',False),spec('WHO + 53 score',H53,'mean'),spec('WHO + 53 ridge',H53,'ridge'),spec('WHO + immune',ctrl=IMM),spec('WHO + immune + 14 score',G,'mean',ctrl=IMM),spec('WHO + immune + 14 ridge',G,'ridge',ctrl=IMM),spec('WHO + immune + 14 group',G,'group',ctrl=IMM),spec('WHO + all controls',ctrl=list(CTRL)+list(IMM)),spec('WHO + all controls + 14 ridge',G,'ridge',ctrl=list(CTRL)+list(IMM)),spec('WHO + all controls + 14 group',G,'group',ctrl=list(CTRL)+list(IMM)),spec('WHO + 53 group',H53,'group')]

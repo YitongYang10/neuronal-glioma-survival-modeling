@@ -1,4 +1,4 @@
-"""Replay new analyses in a separate directory. Legacy stages remain auditable as separate scripts.
+"""Reproduce the matched panel comparisons and external evaluations in a separate directory.
 Usage: python run_current.py [--raw /path/to/recovered_raw --data /path/to/archives] [--workers 4]
 No raw inputs needed for processed-data predictive replay. Raw inputs required for provenance audit.
 """

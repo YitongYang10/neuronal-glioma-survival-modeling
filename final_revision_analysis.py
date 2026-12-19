@@ -1,4 +1,4 @@
-"""Final revision: regenerate descriptive KM and matched Cox coefficients from archived inputs."""
+"""Compute exploratory Kaplan-Meier curves and matched Cox coefficients from processed data."""
 import os, sys
 os.environ['OPENBLAS_NUM_THREADS']='1'
 os.environ['OMP_NUM_THREADS']='1'

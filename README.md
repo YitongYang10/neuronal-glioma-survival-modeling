@@ -6,7 +6,7 @@
 
 Does a literature-informed 14-gene neuronal-glioma expression signature improve survival prediction beyond clinical and molecular covariates? Does mechanism-informed group regularization or molecular-subtype interaction improve on ordinary ridge regression?
 
-This individual course project implements a censoring-aware Cox estimator with Breslow ties, ridge and group penalties, and mechanism-by-subtype interactions. Matched repeated nested cross-validation compares clinical, molecular, equal-score, ridge, group and interaction models. Frozen TCGA models are evaluated in two CGGA cohorts.
+This study uses a censoring-aware Cox estimator with Breslow ties, ridge and group penalties, and mechanism-by-subtype interactions. Matched repeated nested cross-validation compares clinical, molecular, equal-score, ridge, group and interaction models. Frozen TCGA models are evaluated in two CGGA cohorts.
 
 ![Study workflow](figures/Final_Fig1_workflow.png)
 
@@ -22,7 +22,7 @@ This individual course project implements a censoring-aware Cox estimator with B
 | Clinical + WHO + group | 0.830 |
 | Clinical + WHO + interactions | 0.828 |
 
-The expression panel added little consistent information after molecular adjustment. Biological grouping did not consistently outperform ordinary regularization. Frozen ridge C-indices were 0.641 and 0.703 in CGGA693 and CGGA325; absolute survival was severely underestimated. This is a retrospective negative result, not evidence of clinical utility or causality.
+The expression panel added little consistent information after molecular adjustment. Biological grouping did not consistently outperform ordinary regularization. Frozen ridge C-indices were 0.641 and 0.703 in CGGA693 and CGGA325; absolute survival was severely underestimated. The findings are retrospective and do not establish clinical utility or causality.
 
 ![Matched model results](figures/Final_Fig2_matched.png)
 
@@ -40,7 +40,7 @@ The coefficient analysis compares the same 15 outer training fits with and witho
 
 ## Repository structure
 
-Start with the notebook or the synthetic-data smoke test. The table maps the analysis components to the existing file paths.
+The notebook describes the analyses; the synthetic-data test can be run without patient data.
 
 | Component | Path |
 |---|---|
@@ -59,7 +59,7 @@ The original directory names are retained to preserve relative imports and compa
 
 ## Reproduction
 
-Python 3.12.16 and the pinned numerical dependencies were used for the fresh verification; the archived reference revision used Python 3.13.5. To inspect the estimator on **synthetic data only** (no archive required):
+Model reproduction used Python 3.12.16 and the pinned numerical dependencies. Earlier reference calculations used Python 3.13.5. To inspect the estimator on **synthetic data only** (no archive required):
 
 ```bash
 python3 -m venv .venv
@@ -68,7 +68,7 @@ python -m pip install -r requirements.txt
 python smoke_test.py
 ```
 
-Exact reproduction of the course results requires the separate `ML4FG_Research_Archive_Verified.zip` (SHA-256 `b5efb2b4f21cc70c6fcd395f4e1cd01d8acc4ce37f8a08b2f113d5748e447078`). It contains the original processed inputs and archived fits. The public checkout supports code inspection and synthetic-data testing; full reproduction uses the separate archive linked in the report. Place the ZIP beside the notebook, install Jupyter if necessary, and open `ML4FG_Analysis.ipynb`. The default notebook runs the revision analyses and displays stored predictive results; enabling `RUN_MODELS` triggers the optional current-model replay. Alternatively, extract the research archive in a separate working directory and run these commands from its `ML4FG_Consolidated_Final` root, after installing the pinned dependencies:
+Exact reproduction of the course results requires the separate `ML4FG_Research_Archive_Verified.zip` (SHA-256 `877995e4d3b7b357bec7a83b763c706774f3c9341e4623782f453a01c2f56203`). It contains the original processed inputs and archived fits. The public checkout supports code inspection and synthetic-data testing; full reproduction uses the separate archive linked in the report. Place the ZIP beside the notebook, install Jupyter if necessary, and open `ML4FG_Analysis.ipynb`. The default notebook computes the Kaplan-Meier and coefficient analyses and displays recorded prediction results; enabling `RUN_MODELS` triggers the optional current-model replay. Alternatively, extract the research archive in a separate working directory and run these commands from its `ML4FG_Consolidated_Final` root, after installing the pinned dependencies:
 
 ```bash
 python final_revision_analysis.py --out ./revision_replay
@@ -77,7 +77,7 @@ python verify_primary.py --out ./primary_replay --workers 4
 python verify_external_bootstrap.py --out ./bootstrap_replay
 ```
 
-Fresh verification reran all 135 primary outer fits including inner tuning, all 180 additional panel/marker outer fits, frozen external evaluation, 2,000-draw paired grade-stratified bootstrap intervals, and descriptive analyses. The verified archive includes `verify_primary.py`, `verify_external_bootstrap.py`, and `submission_checks/`. The complete upstream raw preprocessing is outside this replay. These checks establish computational reproducibility rather than independent biological validation. Near-tied penalty selection may differ across environments. Aggregate numbers in this repository retain calculation precision; report figures use rounded presentation labels.
+Reproducing the models from processed inputs included all 135 primary outer fits including inner tuning, all 180 additional panel/marker outer fits, frozen external evaluation, 2,000-draw paired grade-stratified bootstrap intervals, and descriptive analyses. The research archive includes `verify_primary.py`, `verify_external_bootstrap.py`, and `submission_checks/`. The complete upstream raw preprocessing is outside this replay. These checks establish computational reproducibility rather than independent biological validation. Near-tied penalty selection may differ across environments. Aggregate numbers in this repository retain calculation precision; report figures use rounded presentation labels.
 
 ## Data sources
 
@@ -86,7 +86,7 @@ Fresh verification reran all 135 primary outer fits including inner tuning, all 
 - Neftel et al., *Cell* (2019), [doi:10.1016/j.cell.2019.06.024](https://doi.org/10.1016/j.cell.2019.06.024).
 - Retrospective WHO classification: de Mendonça et al., *Scientific Data* (2025), [doi:10.1038/s41597-025-05117-2](https://doi.org/10.1038/s41597-025-05117-2).
 
-Patient-level expression, survival records, predictions, raw archives and identifiers are not distributed in this repository. Obtain data from the original providers in accordance with their terms. The course report provides the separate archive and processed-data links. No open-source license is specified. Do not commit the verified research ZIP, its extracted workspace, patient-level predictions or executed notebook outputs to this public repository. Clear all notebook outputs before committing.
+Patient-level expression, survival records, predictions, raw archives and identifiers are not distributed in this repository. Obtain data from the original providers in accordance with their terms. The course report provides the separate archive and processed-data links. No open-source license is specified. Do not commit the research ZIP, its extracted workspace, patient-level predictions or executed notebook outputs to this public repository. Clear all notebook outputs before committing.
 
 ## Limitations
 
